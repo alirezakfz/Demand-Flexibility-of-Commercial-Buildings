@@ -1,0 +1,6 @@
+,peak_reduction_kW,peak_reduction_kW,peak_reduction_kW,peak_reduction_kW,peak_reduction_W_per_m2,peak_reduction_W_per_m2,peak_reduction_W_per_m2,peak_reduction_W_per_m2,mean_reduction_kW,mean_reduction_kW,mean_reduction_kW,mean_reduction_kW,flexibility_duration_h,flexibility_duration_h,flexibility_duration_h,flexibility_duration_h,rebound_ratio,rebound_ratio,rebound_ratio,rebound_ratio,flexibility_index,flexibility_index,flexibility_index,flexibility_index
+,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count
+construction_class,,,,,,,,,,,,,,,,,,,,,,,,
+heavy,442.052,378.543,428.809,1235,29.796,34.148,9.96,1235,54.523,46.061,54.801,1235,0.505,0.5,0.195,1235,0.387,0.448,0.183,1235,38.006,38.664,14.832,1235
+light,16.28,4.819,48.868,480,7.433,6.735,5.15,480,1.735,0.332,5.971,480,0.172,0.25,0.24,480,0.034,0.0,0.129,480,9.859,13.162,10.94,480
+medium,255.297,167.2,440.483,2262,24.143,32.834,12.469,2262,32.308,20.169,57.412,2262,0.446,0.5,0.391,2262,0.317,0.436,0.251,2262,31.516,33.376,25.814,2262

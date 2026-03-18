@@ -1,0 +1,6 @@
+,theo_mean_reduction_kW,theo_mean_reduction_kW,expected_reduction_kW,expected_reduction_kW,committable_p5_kW,committable_p5_kW,frp_p5_pct,frp_p5_pct,frp_p5_pct,committable_p10_kW,committable_p10_kW,frp_p10_pct,frp_p10_pct,frp_p10_pct,committable_p25_kW,committable_p25_kW,frp_p25_pct,frp_p25_pct,frp_p25_pct,frp_reduction_pct,frp_reduction_pct,frp_reduction_pct
+,mean,std,mean,std,mean,std,mean,median,std,mean,std,mean,median,std,mean,std,mean,median,std,mean,median,std
+construction_class,,,,,,,,,,,,,,,,,,,,,,
+heavy,54.523,54.801,43.945,47.66,27.931,34.272,62.565,51.588,22.371,29.951,36.991,56.981,51.249,23.153,36.552,43.114,37.35,39.625,20.761,62.565,51.588,22.371
+light,1.735,5.971,1.371,4.645,0.522,2.571,93.223,95.256,11.802,0.699,3.019,86.566,93.589,22.164,1.031,3.65,38.085,28.747,35.668,93.223,95.256,11.802
+medium,32.308,57.412,25.585,48.575,15.212,35.316,75.113,86.109,24.063,16.816,37.701,66.888,59.698,27.724,20.756,43.415,38.729,39.499,25.877,75.113,86.109,24.063

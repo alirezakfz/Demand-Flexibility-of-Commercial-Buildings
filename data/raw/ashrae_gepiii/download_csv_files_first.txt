@@ -1,0 +1,6 @@
+From the ASHRAE - Great Energy Predictor III first download these files and put them here:
+
+building_metadata.csv
+train.csv
+weather_test.csv
+weather.train.csv

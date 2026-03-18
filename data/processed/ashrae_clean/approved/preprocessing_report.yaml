@@ -1,0 +1,128 @@
+preprocessing_metadata:
+  version: 2.2.0
+  timestamp: '2026-02-17T17:42:43.041211'
+  duration_seconds: 154.253281
+  resume_mode: false
+configuration:
+  air_temp_min: -30.0
+  air_temp_max: 55.0
+  dew_temp_min: -40.0
+  dew_temp_max: 35.0
+  max_interpolate_hours: 3
+  min_nonzero_fraction: 0.1
+  max_zeros_consec_hours: 24
+  outlier_iqr_factor: 3.0
+  outlier_cap_percentile: 99
+  min_duration_days: 365
+  min_square_meters: 100.0
+  min_duration_days_for_milp: 90
+  max_missing_frac_for_milp: 0.05
+  max_zeros_frac_for_milp: 0.3
+  min_weather_coverage_for_milp: 0.95
+  rc_validation_enabled: true
+  tau_air_range: !!python/tuple
+  - 0.5
+  - 50.0
+  tau_mass_range: !!python/tuple
+  - 3.0
+  - 250.0
+  hvac_correlation_threshold: 0.3
+  hvac_safety_margin_pct: 20.0
+  confidence_min_for_milp: 0.5
+  use_latitude_correction: true
+  hvac_calibration_enabled: true
+  hvac_calibration_solar_peak_wm2: 600.0
+  hvac_calibration_occupancy_gain_w_per_person: 100.0
+  hvac_calibration_equipment_gain_w_per_m2: 5.0
+  hvac_calibration_lighting_gain_w_per_m2: 10.0
+  hvac_calibration_safety_factor: 1.1
+  hvac_calibration_max_w_per_m2: 350.0
+  hvac_calibration_extreme_strategy: allow
+statistics:
+  total_buildings: 1364
+  milp_ready_buildings: 1364
+  total_sites: 16
+  building_categories:
+    medium_education: 273
+    large_education: 189
+    medium_office: 163
+    medium_residential: 91
+    small_public: 76
+    small_assembly: 69
+    large_office: 64
+    small_education: 57
+    medium_assembly: 54
+    small_office: 52
+    medium_public: 51
+    large_assembly: 40
+    large_residential: 33
+    large_public: 26
+    small_residential: 20
+    large_warehouse: 18
+    medium_warehouse: 15
+    small_other: 14
+    small_warehouse: 13
+    medium_retail: 10
+    large_healthcare: 9
+    medium_other: 8
+    medium_healthcare: 8
+    small_healthcare: 4
+    small_retail: 4
+    large_other: 2
+    large_retail: 1
+  primary_uses:
+    Education: 519
+    Office: 265
+    Entertainment/public assembly: 160
+    Public services: 153
+    Lodging/residential: 144
+    Other: 24
+    Parking: 21
+    Healthcare: 21
+    Warehouse/storage: 11
+    Retail: 10
+    Manufacturing/industrial: 10
+    Services: 9
+    Food sales and service: 5
+    Technology/science: 5
+    Utility: 4
+    Religious worship: 3
+  construction_classes:
+    medium: 669
+    heavy: 631
+    light: 64
+  hvac_estimation_methods:
+    peak_load: 1139
+    weather_correlation: 225
+quality_metrics:
+  avg_confidence_score: 0.7963783758797819
+  min_confidence_score: 0.5562328767123288
+  max_confidence_score: 1.0
+  high_confidence_count: 1357
+  low_confidence_count: 0
+rc_parameters:
+  tau_air_hours:
+    min: 1.0379688406424628
+    max: 11.892354815468185
+    mean: 6.045986255675174
+    median: 5.456663852262734
+  tau_mass_hours:
+    min: 3.934494539274912
+    max: 118.92354815468184
+    mean: 51.25184059421362
+    median: 32.75345633253849
+building_characteristics:
+  square_meters:
+    min: 102.379106
+    max: 81290.125
+    mean: 8708.849138159823
+    median: 5428.740353499999
+  hvac_capacity_per_m2:
+    min: 37.425963156625215
+    max: 273.49968779968015
+    mean: 94.4496285144801
+    median: 90.78437041422816
+  data_duration_days:
+    min: 57.0
+    max: 365.0
+    mean: 355.9266862170088

@@ -1,0 +1,183 @@
+######################################
+
+Home Laptop Usage
+
+python scripts/preprocess_ashrae.py
+
+########################################
+
+Changing the processing Ahrae and adding the HVAC calibration
+
+python scripts/preprocess_ashrae.py --config configs/preprocess_config.yaml
+
+python scripts/generate_academic_report_data.py
+
+python scripts/cluster_buildings.py
+python scripts/cluster_representatives.py
+
+************************************************
+
+Starting to use Quantifying-the-Demand-Flexibility-of-Commercial-Buildings
+
+
+To get started, I'd recommend a quick test with 2–3 buildings:
+	python scripts/run_flexibility_experiments.py --max-buildings 3 --conditions hot_summer --no-stochastic
+
+
+Once that works, add stochastic:
+	python scripts/run_flexibility_experiments.py --max-buildings 3 --conditions hot_summer
+
+python scripts/analyze_flexibility_results.py
+
+
+#############################################################
+Run with stochastic to get committable flexibility and FRP:
+	python scripts/run_flexibility_experiments.py --max-buildings 3 --conditions hot_summer
+
+	python scripts/run_flexibility_experiments.py --max-buildings 10 --conditions hot_summer
+
+	python scripts/analyze_flexibility_results.py
+
+Generate report:
+	python scripts/generate_experiment_report.py
+
+
+Full Sweep (all profiles, all experiments)
+	python scripts/run_sensitivity_analysis.py
+
+With Expanded Building Sample
+	python scripts/run_sensitivity_analysis.py --use-stratified-selection
+
+Specific Profile Only
+	python scripts/run_sensitivity_analysis.py --profile medium_uncertainty
+
+Custom Building Set
+	python scripts/run_sensitivity_analysis.py --building-ids 0 2 5 12 45 67 25 110 250 270 330 340 350 400 420 451 487 490 502 506 530 590 600 610 700 750 780 800 840 850 856 892 902 923 956 987 1100
+
+
+	python scripts/run_flexibility_experiments.py  --max-buildings 10  --conditions mild_shoulder cold_winter   --experiments E0 E1
+
+#############################################################
+
+Change to 72 hour simulation:
+
+# Copy files to project, then:
+	python scripts/run_flexibility_experiments.py   --config configs/experiment_config_72h.yaml  --max-buildings 100  --conditions mild_shoulder
+
+	python scripts/run_flexibility_experiments.py   --config configs/experiment_config_72h.yaml  --max-buildings 100
+
+	python scripts/analyze_flexibility_results.py  --results-dir  data/results/flexibility_72h
+
+	python scripts/generate_experiment_report.py   --results-dir  data/results/flexibility_72h --config configs/experiment_config_72h.yaml
+	
+	python scripts/diagnose_discomfort.py --results-dir data/results/flexibility_72h_17_feb
+
+######################################################################
+Add analysis
+
+# Auto-select from your aggregate CSV, using saved JSON results
+python analysis/run_illustrative_case.py \
+    --config configs/experiment_config_72h.yaml \
+    --select-from data/results/flexibility_72h_17_feb/aggregate/all_buildings_all_metrics.csv \
+    --results-root data/results/flexibility_72h_17_feb \
+    --conditions hot_summer \
+    --output-dir results/illustrative_case \
+    --mode from-json
+
+# Or manually pick two buildings you know showcase the effect
+python analysis/run_illustrative_case.py \
+    --config configs/experiment_config_72h.yaml \
+    --buildings 42 117 \
+    --results-root data/results/flexibility_72h_17_feb \
+    --conditions hot_summer \
+    --output-dir results/illustrative_case \
+    --mode from-json
+
+# Multiple conditions at once
+python analysis/run_illustrative_case.py \
+    --config configs/experiment_config_72h.yaml \
+    --select-from data/results/flexibility_72h_17_feb/aggregate/all_buildings_all_metrics.csv \
+    --results-root data/results/flexibility_72h_17_feb \
+    --conditions hot_summer mild_shoulder cold_winter \
+    --output-dir results/illustrative_case
+
+# Auto-select from your aggregate CSV, using saved JSON results
+python analysis/run_illustrative_case.py   --config configs/experiment_config_72h.yaml --select-from data/results/flexibility_72h_test/aggregate/all_buildings_all_metrics.csv  --results-root data/results/flexibility_72h_test   --conditions hot_summer     --output-dir data/analysis/illustrative_case     --mode from-json
+
+
+python scripts/generate_experiment_report.py   --results-dir  data/results/flexibility_72h_test --config configs/experiment_config_72h.yaml
+
+
+
+###############################################################################
+
+		analysis
+
+python analysis/sec4_setup.py --config configs/experiment_config_72h.yaml --buildings-csv data/processed/ashrae_clean/approved/approved_buildings.csv
+
+python scripts/run_flexibility_experiments.py --config configs/experiment_config_100bld_test.yaml
+
+python scripts/run_flexibility_experiments.py --config configs/experiment_config_24h_aligned.yaml
+
+# Auto-select from your aggregate CSV, using saved JSON results
+python analysis/run_illustrative_case.py   --config configs/experiment_config_24h_aligned.yaml --select-from data/results/validation_24h_aligned/aggregate/all_buildings_all_metrics.csv  --results-root data/results/validation_24h_aligned   --conditions hot_summer     --output-dir data/analysis/illustrative_case     --mode from-json
+
+
+*******************************
+Analysing v04 24 hour flexibility load
+
+python experiment_results_analyzer.py \
+    --committable path/to/all_buildings_committable.csv \
+    --decomposition path/to/all_buildings_decomposition.csv \
+    --config path/to/experiment_config.yaml \
+    --output-dir path/to/output/
+
+python analysis/experiment_results_analyzer.py --committable data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --decomposition data/results/validation_24h_aligned_v4/aggregate/all_buildings_decomposition.csv --config configs/experiment_config_24h_aligned.yaml --output-dir data/analysis/results_analyzer
+
+
+python sec4_setup.py \
+    --config path/to/experiment_config.yaml \
+    --results-csv path/to/all_buildings_committable.csv \
+    --output-dir path/to/output/
+
+python analysis/sec4_setup.py --config configs/experiment_config_24h_aligned.yaml --results-csv data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --output-dir data/analysis/sec4_setup
+
+python analysis/scale_effect_analyzer.py --committable data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --decomposition data/results/validation_24h_aligned_v4/aggregate/all_buildings_decomposition.csv --output-dir data/analysis/scale_effect_analyzer
+
+experiment_config_72h.yaml
+run_illustrative_case.py
+run_f lexibility_experiments.py
+milp_optimizer.py
+objective.py
+stochastic_milp_optimizer.py
+
+
+*******************************
+	Creating Analysis Reports from Scripts
+
+python scripts/generate_academic_report_data.py
+
+
+python scripts/analyze_flexibility_results.py  --results-dir  data/results/validation_24h_aligned_v4
+
+python analysis/experiment_results_analyzer.py --committable data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --decomposition data/results/validation_24h_aligned_v4/aggregate/all_buildings_decomposition.csv --config configs/experiment_config_24h_aligned.yaml --output-dir data/analysis/results_analyzer
+
+python analysis/sec4_setup.py --config configs/experiment_config_24h_aligned.yaml --results-csv data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --output-dir data/analysis/sec4_setup
+
+python analysis/scale_effect_analyzer.py --committable data/results/validation_24h_aligned_v4/aggregate/all_buildings_committable.csv --decomposition data/results/validation_24h_aligned_v4/aggregate/all_buildings_decomposition.csv --output-dir data/analysis/scale_effect_analyzer
+
+
+Generate used figures:
+
+python analysis/generate_paper_figures_v2.py
+
+python analysis/generate_paper_tables.py
+
+ashrae_preprocessor.py
+building_selection.py
+hvac_calibration_v3.py
+preprocess_config.yaml
+
+
+all_buildings_committable.csv
+all_buildings_decomposition.csv

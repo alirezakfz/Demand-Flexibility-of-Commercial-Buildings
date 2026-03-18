@@ -1,0 +1,162 @@
+preprocessor_version: 2.2.0
+building_id: 74
+site_id: 0
+primary_use: Parking
+building_category: large_warehouse
+square_meters: 36012.733114
+floor_count: 1
+floor_count_estimated: 15
+year_built: 1997
+C_m: 288101864.912
+C_a: 152009746.47419402
+R_oa: 0.0001
+R_ma: 0.0002
+tau_air_hours: 4.222492957616501
+tau_mass_hours: 16.00565916177778
+construction_class: light
+u_value_estimate: 1.44
+C_m_per_m2: 7999.999999999999
+C_a_per_m2: 4221.0
+tau_mass_multiplier: 4.0
+footprint_area: 2400.848874266667
+tau_ratio_achieved: 3.790570954750059
+R_ma_was_capped: true
+Q_hvac_max: 2844729.098576069
+Q_hvac_per_m2: 78.99231334569761
+hvac_estimation_method: peak_load
+hvac_correlation_r2: 0.0
+base_load_kw: 0.0
+occupancy_weekday:
+- 0.9273072168470095
+- 0.9206188944434838
+- 0.9035793091338457
+- 0.87871170605241
+- 0.8472046675679494
+- 0.6633049989048342
+- 0.3832948562217204
+- 0.11238781149403688
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.07524938949531214
+- 0.1685801974975294
+- 0.36468917501747666
+- 0.6477835643030727
+- 0.8691842115861192
+- 0.9999998602338379
+- 0.9624841221793947
+occupancy_weekend:
+- 0.9999998601119162
+- 0.981157256441928
+- 0.9418080072697527
+- 0.9135450466651452
+- 0.8829421436538895
+- 0.6938718332232878
+- 0.39505766305851797
+- 0.11116988303578955
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.0
+- 0.01708486081813899
+- 0.0512586968098217
+- 0.18185382316314044
+- 0.4418749132089343
+- 0.6768430074694297
+- 0.8405487466879018
+- 0.8451641937359535
+peak_hour_weekday: 22
+weekend_occupancy_ratio: 0.9228514110384551
+window_wall_ratio: 0.3
+climate_zone: Cfa
+latitude: 25.8
+hdd_annual: 22979.2
+cdd_annual: 147752.80000000002
+T_comfort_min: 20.0
+T_comfort_max: 24.0
+confidence_score: 0.8375000000000001
+data_duration_days: 365.0
+milp_ready: true
+estimation_flags:
+  rc_params_validated: true
+  hvac_capacity_typical: true
+  occupancy_pattern_normal: true
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+g_sol: 1944.748793114851
+g_sol_per_m2: 0.054001699536623815
+calibration:
+  hvac_calibration_version: v3
+  hvac_calibration_enabled: true
+  hvac_calibration_primary_use: Parking
+  occupancy_gain_w_per_person: 100.0
+  equipment_gain_w_per_m2: 5.0
+  lighting_gain_w_per_m2: 10.0
+  safety_factor: 1.1
+  Q_internal_peak_kW: 900.3183278500002
+  original_hvac_kW: 106.47959999999999
+  max_hvac_w_per_m2: 350.0
+  extreme_strategy: allow
+  worst_condition: hot_summer
+  worst_required_kW: 2844.7290985760687
+  condition_details:
+    hot_summer:
+      T_outdoor_peak: 35.0
+      solar_peak_wm2: 800.0
+      Q_envelope_kW: 130.0
+      Q_solar_kW: 1555.7990344918808
+      Q_internal_kW: 900.3183278500002
+      Q_net_kW: 2586.117362341881
+      Q_hvac_needed_kW: 2586.117362341881
+      Q_required_kW: 2844.7290985760687
+      headroom_ratio: 24.287444377532232
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.9090909090909091
+    cold_winter:
+      T_outdoor_peak: -2.0
+      solar_peak_wm2: 300.0
+      Q_envelope_kW: -240.0
+      Q_solar_kW: 583.4246379344553
+      Q_internal_kW: 900.3183278500002
+      Q_net_kW: 1243.7429657844555
+      Q_hvac_needed_kW: 1243.7429657844555
+      Q_required_kW: 1368.117262362901
+      headroom_ratio: 11.680575112833402
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.4372096332149911
+    mild_shoulder:
+      T_outdoor_peak: 22.0
+      solar_peak_wm2: 500.0
+      Q_envelope_kW: 0.0
+      Q_solar_kW: 972.3743965574255
+      Q_internal_kW: 900.3183278500002
+      Q_net_kW: 1872.6927244074257
+      Q_hvac_needed_kW: 1872.6927244074257
+      Q_required_kW: 2059.9619968481684
+      headroom_ratio: 17.58733808548704
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.6583026571299191
+  headroom_hot_summer: 24.287444377532232
+  headroom_cold_winter: 11.680575112833402
+  headroom_mild_shoulder: 17.58733808548704
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+  calibrated_hvac_kW: 2844.7290985760687
+  calibrated_hvac_wm2: 78.99231334569761
+  headroom_final_hot_summer: 0.9090909090909091
+  headroom_final_cold_winter: 0.4372096332149911
+  headroom_final_mild_shoulder: 0.6583026571299191

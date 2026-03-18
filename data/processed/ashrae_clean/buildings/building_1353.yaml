@@ -1,0 +1,162 @@
+preprocessor_version: 2.2.0
+building_id: 1353
+site_id: 15
+primary_use: Religious worship
+building_category: medium_assembly
+square_meters: 2062.539503
+floor_count: 1
+floor_count_estimated: 1
+year_built: 1980
+C_m: 41250790.06
+C_a: 8705979.242162999
+R_oa: 0.0015187261894991522
+R_ma: 0.0019231629737627759
+tau_air_hours: 3.6727774111969245
+tau_mass_hours: 22.036664467181545
+construction_class: medium
+u_value_estimate: 0.96
+C_m_per_m2: 20000.0
+C_a_per_m2: 4220.999999999999
+tau_mass_multiplier: 6.0
+footprint_area: 2062.539503
+tau_ratio_achieved: 5.999999999999999
+R_ma_was_capped: false
+Q_hvac_max: 171883.98394107964
+Q_hvac_per_m2: 83.33609304988892
+hvac_estimation_method: peak_load
+hvac_correlation_r2: 0.0
+base_load_kw: 0.0
+occupancy_weekday:
+- 0.21127444768439882
+- 0.20519754594566061
+- 0.19571312333315702
+- 0.19378075391947414
+- 0.21712738782077162
+- 0.4253377004423017
+- 0.6564085556920528
+- 0.8729199540031592
+- 0.9167770084359383
+- 0.9558513204385212
+- 0.9835176147958132
+- 0.9999998493383342
+- 0.9874829357922161
+- 0.9706137726389242
+- 0.9509862149698844
+- 0.9433174837895842
+- 0.8994862148199935
+- 0.8337634558927209
+- 0.7604949405636432
+- 0.738257293356046
+- 0.7422000781066622
+- 0.7488462297829754
+- 0.6371853394928934
+- 0.5801293921341075
+occupancy_weekend:
+- 0.22181927763448916
+- 0.2208569759883386
+- 0.22069950844624123
+- 0.2253360527413303
+- 0.25731946018066193
+- 0.3127454503044305
+- 0.37610466315197055
+- 0.4279941947261358
+- 0.5650436443541973
+- 0.767565393998247
+- 0.9724406073996278
+- 0.9999998131385167
+- 0.946224051044304
+- 0.876478256899729
+- 0.9054172918585115
+- 0.9449484048951918
+- 0.9386147104241646
+- 0.9003675940880709
+- 0.8520918630759785
+- 0.9056658201762157
+- 0.9454526191461502
+- 0.9562303975830364
+- 0.7435092446030618
+- 0.6291090752693256
+peak_hour_weekday: 11
+weekend_occupancy_ratio: 0.9690462647001092
+window_wall_ratio: 0.3
+climate_zone: Dfb
+latitude: 45.5
+hdd_annual: 266156.8569119769
+cdd_annual: 31307.456911976915
+T_comfort_min: 20.0
+T_comfort_max: 24.0
+confidence_score: 0.7250000000000001
+data_duration_days: 365.0
+milp_ready: true
+estimation_flags:
+  rc_params_validated: true
+  hvac_capacity_typical: false
+  occupancy_pattern_normal: true
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+g_sol: 120.16859333031218
+g_sol_per_m2: 0.05826244450374155
+calibration:
+  hvac_calibration_version: v3
+  hvac_calibration_enabled: true
+  hvac_calibration_primary_use: Religious worship
+  occupancy_gain_w_per_person: 100.0
+  equipment_gain_w_per_m2: 5.0
+  lighting_gain_w_per_m2: 10.0
+  safety_factor: 1.1
+  Q_internal_peak_kW: 51.563487574999996
+  original_hvac_kW: 145.0
+  max_hvac_w_per_m2: 350.0
+  extreme_strategy: allow
+  worst_condition: hot_summer
+  worst_required_kW: 171.88398394107963
+  condition_details:
+    hot_summer:
+      T_outdoor_peak: 35.0
+      solar_peak_wm2: 800.0
+      Q_envelope_kW: 8.559804979913569
+      Q_solar_kW: 96.13487466424974
+      Q_internal_kW: 51.563487574999996
+      Q_net_kW: 156.25816721916328
+      Q_hvac_needed_kW: 156.25816721916328
+      Q_required_kW: 171.88398394107963
+      headroom_ratio: 1.0776425325459538
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.9090909090909091
+    cold_winter:
+      T_outdoor_peak: -2.0
+      solar_peak_wm2: 300.0
+      Q_envelope_kW: -15.802716885994279
+      Q_solar_kW: 36.05057799909365
+      Q_internal_kW: 51.563487574999996
+      Q_net_kW: 71.81134868809937
+      Q_hvac_needed_kW: 71.81134868809937
+      Q_required_kW: 78.9924835569093
+      headroom_ratio: 0.4952506806075819
+      mode: cooling
+      saturated: false
+      headroom_ratio_final: 0.41778964532679025
+    mild_shoulder:
+      T_outdoor_peak: 22.0
+      solar_peak_wm2: 500.0
+      Q_envelope_kW: 0.0
+      Q_solar_kW: 60.08429666515609
+      Q_internal_kW: 51.563487574999996
+      Q_net_kW: 111.64778424015608
+      Q_hvac_needed_kW: 111.64778424015608
+      Q_required_kW: 122.81256266417171
+      headroom_ratio: 0.7699847188976282
+      mode: cooling
+      saturated: false
+      headroom_ratio_final: 0.6495531560312682
+  headroom_hot_summer: 1.0776425325459538
+  headroom_cold_winter: 0.4952506806075819
+  headroom_mild_shoulder: 0.7699847188976282
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+  calibrated_hvac_kW: 171.88398394107963
+  calibrated_hvac_wm2: 83.33609304988892
+  headroom_final_hot_summer: 0.9090909090909091
+  headroom_final_cold_winter: 0.41778964532679025
+  headroom_final_mild_shoulder: 0.6495531560312682

@@ -1,0 +1,325 @@
+# configs/preprocess_config.yaml
+# ASHRAE GEPIII Preprocessing Configuration v2.0
+# Enhanced with climate-aware corrections and confidence scoring
+
+# ============================================================================
+# DATA PATHS
+# ============================================================================
+data_paths:
+  # Raw ASHRAE GEPIII data directory
+  # Download from: https://www.kaggle.com/c/ashrae-energy-prediction
+  raw_ashrae_root: "data/raw/ashrae_gepiii"
+  
+  # Output directory for processed data
+  output_root: "data/processed/ashrae_clean"
+
+# ============================================================================
+# LOGGING CONFIGURATION
+# ============================================================================
+logging:
+  level: "INFO"                              # DEBUG, INFO, WARNING, ERROR
+  log_file: "logs/ashrae_preprocessing.log"  # Log file path
+  console_output: true                       # Print to console
+
+# ============================================================================
+# DATA CLEANING CONFIGURATION
+# ============================================================================
+cleaning:
+  # Weather data cleaning
+  air_temp_min: -30.0      # Minimum valid air temperature (Â°C)
+  air_temp_max: 55.0       # Maximum valid air temperature (Â°C)
+  dew_temp_min: -40.0      # Minimum valid dew point temperature (Â°C)
+  dew_temp_max: 35.0       # Maximum valid dew point temperature (Â°C)
+  max_interpolate_hours: 3 # Maximum gap size to interpolate (hours)
+  
+  # Meter data cleaning
+  min_nonzero_fraction: 0.10    # Minimum fraction of non-zero readings
+  max_zeros_consec_hours: 24    # Maximum consecutive zero hours allowed
+  outlier_iqr_factor: 3.0       # IQR multiplier for outlier detection
+  outlier_cap_percentile: 99    # Cap extreme outliers at this percentile
+  
+  # Building selection criteria
+  min_duration_days: 365        # Minimum days of continuous data
+  min_square_meters: 100.0      # Minimum building size (mÂ²)
+  
+  # MILP-specific quality requirements (stricter)
+  min_duration_days_for_milp: 90        # Minimum data duration for MILP (days)
+  max_missing_frac_for_milp: 0.05       # Maximum 5% missing data
+  max_zeros_frac_for_milp: 0.30         # Maximum 30% zero readings
+  min_weather_coverage_for_milp: 0.95   # Minimum 95% weather coverage
+
+# ============================================================================
+# ESTIMATION PARAMETERS (NEW in v2.0)
+# ============================================================================
+estimation:
+  # RC thermal parameters
+  rc_parameters:
+    validation_enabled: true          # Validate time constants
+    tau_air_range: [0.5, 50.0]       # Valid range for air time constant (hours)
+    tau_mass_range: [3.0, 250.0]     # Valid range for mass time constant (hours)
+    
+  # HVAC capacity estimation
+  hvac_capacity:
+    method: "weather_correlation"      # Primary method: "weather_correlation" | "peak_load"
+    correlation_threshold: 0.30        # Minimum RÂ² for weather correlation method
+    safety_margin_pct: 15.0           # Add 15% safety margin to estimated capacity
+    
+    # Fallback to peak_load if correlation is poor
+    fallback_enabled: true
+    peak_load_hvac_fraction: 0.60     # Assume HVAC is 60% of peak load
+    
+    # Typical capacity ranges by building type (W/m²)
+    # v3.1: Tightened to match DOE Reference Buildings + modest oversizing
+    typical_ranges:
+      Office: [40, 100]
+      Retail: [40, 100]
+      "Warehouse/storage": [10, 40]
+      Education: [35, 95]
+      "Lodging/residential": [30, 80]
+      "Public services": [40, 100]
+      Healthcare: [60, 150]
+      "Food sales and service": [70, 170]
+      default: [35, 100]
+  
+  # Occupancy pattern extraction
+  occupancy:
+    smoothing_window: 3              # Hours for rolling average smoothing
+    base_load_quantile: 0.10         # Quantile for base load estimation
+    
+    # Expected patterns for validation
+    expected_patterns:
+      Office:
+        weekday_peak_hours: [9, 17]
+        weekend_ratio: 0.2
+      Retail:
+        weekday_peak_hours: [10, 20]
+        weekend_ratio: 0.7
+      Education:
+        weekday_peak_hours: [8, 15]
+        weekend_ratio: 0.1
+      "Warehouse/storage":
+        weekday_peak_hours: [9, 17]
+        weekend_ratio: 0.3
+  
+  # Solar radiation estimation
+  solar_radiation:
+    use_latitude_correction: true    # Use latitude-aware solar geometry
+    solar_constant: 1367             # W/mÂ² (extraterrestrial radiation)
+    atmospheric_attenuation: 0.7     # Clear sky attenuation factor
+    cloud_reduction_factor: 0.75     # Cloud coverage impact
+  
+  # Window-wall ratio estimation
+  window_wall_ratio:
+    # Lookup table by building type and construction era
+    Office:
+      pre_1980: 0.35
+      "1980_2000": 0.40
+      post_2000: 0.45
+    Retail:
+      pre_1980: 0.20
+      "1980_2000": 0.25
+      post_2000: 0.30
+    "Warehouse/storage":
+      pre_1980: 0.10
+      "1980_2000": 0.10
+      post_2000: 0.15
+    Education:
+      pre_1980: 0.30
+      "1980_2000": 0.35
+      post_2000: 0.40
+    default:
+      pre_1980: 0.25
+      "1980_2000": 0.30
+      post_2000: 0.35
+
+  # HVAC capacity calibration (ensures MILP feasibility)
+  hvac_calibration:
+    enabled: true
+    solar_peak_wm2: 600.0
+    occupancy_gain_w_per_person: 100.0
+    equipment_gain_w_per_m2: 5.0
+    lighting_gain_w_per_m2: 10.0
+    safety_factor: 1.10
+    max_w_per_m2: 200.0
+    extreme_strategy: "exclude" #"allow"   # or "exclude"
+
+# ============================================================================
+# CONFIDENCE SCORING (NEW in v2.0)
+# ============================================================================
+confidence:
+  # Minimum confidence score for MILP readiness
+  min_confidence_for_milp: 0.50
+  
+  # Scoring weights (must sum to 1.0)
+  weights:
+    metadata_completeness: 0.25      # Building metadata fields present
+    rc_validation: 0.25              # RC parameters within valid ranges
+    hvac_quality: 0.30               # HVAC estimation method quality
+    data_duration: 0.20              # Length of available data
+  
+  # Thresholds for quality tiers
+  tiers:
+    high_confidence: 0.70
+    medium_confidence: 0.50
+    low_confidence: 0.30
+
+# ============================================================================
+# CONSTRUCTION CLASSIFICATION
+# ============================================================================
+construction:
+  # Thermal mass classification
+  classes:
+    light:
+      description: "Wood frame, minimal thermal mass"
+      mass_per_m2: 100000          # J/(mÂ²Â·K)
+      typical_uses: ["Warehouse/storage", "Retail"]
+    
+    medium:
+      description: "Concrete slab, drywall partitions"
+      mass_per_m2: 200000
+      typical_uses: ["Office", "Education", "Lodging/residential"]
+    
+    heavy:
+      description: "Concrete/brick walls and floors"
+      mass_per_m2: 400000
+      typical_uses: ["Office (pre-1980)", "Public services"]
+  
+  # U-value estimation by era and climate
+  u_values:
+    # Base U-values by construction era (W/(mÂ²Â·K))
+    pre_1980: 2.5
+    "1980_2000": 1.5
+    "2000_2010": 0.8
+    post_2010: 0.5
+    
+    # Climate adjustment factors
+    climate_factors:
+      hot: 1.2      # Relaxed insulation codes
+      mixed: 1.0    # Standard codes
+      cold: 0.8     # Strict insulation codes
+
+# ============================================================================
+# COMFORT BOUNDS (ASHRAE 55 DEFAULTS)
+# ============================================================================
+comfort:
+  T_comfort_min: 20.0    # Â°C
+  T_comfort_max: 24.0    # Â°C
+  
+  # Extended bounds for setback periods
+  T_setback_min: 15.0
+  T_setback_max: 30.0
+
+# ============================================================================
+# OPERATIONAL SETTINGS
+# ============================================================================
+operational:
+  # Resume capability
+  resume: false                    # Skip already processed buildings
+  
+  # Checkpointing
+  checkpoint_enabled: true         # Save progress after each stage
+  checkpoint_dir: "data/processed/ashrae_clean/checkpoints"
+  
+  # Parallel processing (future enhancement)
+  parallel:
+    enabled: false                 # Currently sequential only
+    max_workers: 4                 # Number of parallel workers
+  
+  # Progress reporting
+  progress_bars: true              # Show tqdm progress bars
+  verbose_logging: false           # Extra debug information
+
+# ============================================================================
+# OUTPUT CONFIGURATION
+# ============================================================================
+output:
+  # File formats
+  weather_format: "csv"            # csv | parquet
+  meter_format: "csv"
+  building_template_format: "yaml" # yaml | json
+  
+  # Naming conventions
+  site_prefix: "site_"
+  building_prefix: "building_"
+  zero_padding: 4                  # Number of digits (e.g., 0001)
+  
+  # Summary reports
+  generate_report: true
+  report_formats: ["yaml", "json"]
+  
+  # Intermediate outputs
+  save_intermediate: true          # Save per-stage outputs
+  intermediate_dir: "data/processed/ashrae_clean/intermediate"
+
+# ============================================================================
+# VALIDATION RULES
+# ============================================================================
+validation:
+  # Physical constraints
+  physics:
+    max_hvac_power_per_m2: 500     # W/mÂ² (sanity check)
+    min_hvac_power_per_m2: 10
+    max_envelope_u_value: 5.0      # W/(mÂ²Â·K)
+    min_envelope_u_value: 0.2
+  
+  # Data quality
+  quality:
+    min_weather_records: 8760      # At least 1 year hourly
+    min_meter_records: 8760
+    max_gap_hours: 168             # Maximum acceptable gap (1 week)
+    
+  # Statistical outliers
+  outliers:
+    z_score_threshold: 4.0         # Standard deviations
+    iqr_multiplier: 3.0
+
+
+
+# ============================================================================
+# NOTES
+# ============================================================================
+# 
+# Data Requirements:
+# - Download ASHRAE GEPIII dataset from Kaggle
+# - Place files in data/raw/ashrae_gepiii/:
+#   * building_metadata.csv
+#   * weather_train.csv
+#   * weather_test.csv
+#   * train.csv
+#
+# Expected Output:
+# - 50-100 MILP-ready buildings (from 1,636 original)
+# - 10-15 sites with clean weather (from 16 original)
+# - Cleaned hourly weather data with solar radiation
+# - Validated meter readings per building
+# - Building templates with RC parameters and confidence scores
+#
+# Output Structure:
+# data/processed/ashrae_clean/
+# ├── weather/              # Cleaned weather per site (CSV/Parquet)
+# │   ├── site_0001.csv
+# │   └── site_0015.csv
+# ├── meter/                # Cleaned meter data per building (CSV/Parquet)
+# │   ├── building_0001.csv
+# │   └── building_1099.csv
+# ├── buildings/            # Building templates with RC params (YAML/JSON)
+# │   ├── building_0001.yaml
+# │   └── building_1099.yaml
+# ├── approved/             # Final MILP-ready buildings list
+# │   ├── approved_buildings.csv
+# │   ├── approved_buildings.yaml
+# │   └── preprocessing_report.yaml
+# ├── checkpoints/          # Progress checkpoints
+# │   ├── weather_checkpoint.yaml
+# │   └── meter_checkpoint.yaml
+# └── intermediate/         # Stage-by-stage outputs (optional)
+#
+# Quality Thresholds:
+# - Default settings are optimized for high-quality MILP training
+# - Adjust if you need more buildings:
+#   * Increase max_zeros_frac_for_milp to 0.40
+#   * Decrease min_duration_days_for_milp to 60
+#   * Decrease min_weather_coverage_for_milp to 0.85
+#   * Lower min_confidence_for_milp to 0.40
+#
+# ============================================================================

@@ -1,0 +1,162 @@
+preprocessor_version: 2.2.0
+building_id: 642
+site_id: 4
+primary_use: Education
+building_category: medium_education
+square_meters: 2824.344103
+floor_count: 4
+floor_count_estimated: 4
+year_built: 1980
+C_m: 141217205.15
+C_a: 11921556.458763
+R_oa: 0.0023038186402314143
+R_ma: 0.0019448836960833597
+tau_air_hours: 7.629195552852614
+tau_mass_hours: 76.29195552852613
+construction_class: heavy
+u_value_estimate: 1.44
+C_m_per_m2: 50000.00000000001
+C_a_per_m2: 4221.0
+tau_mass_multiplier: 10.0
+footprint_area: 706.08602575
+tau_ratio_achieved: 10.0
+R_ma_was_capped: false
+Q_hvac_max: 372617.3125715103
+Q_hvac_per_m2: 131.93056475509434
+hvac_estimation_method: peak_load
+hvac_correlation_r2: 0.0
+base_load_kw: 0.0
+occupancy_weekday:
+- 0.19656414722348023
+- 0.18793632694179413
+- 0.17288864379420962
+- 0.1606825470982844
+- 0.15406852728158257
+- 0.15487105018155256
+- 0.17335656498925442
+- 0.23605035174326816
+- 0.42102662065065116
+- 0.6421183250774968
+- 0.8521464318520341
+- 0.9400460879939615
+- 0.9864380382097756
+- 0.99653696247306
+- 0.9999999322104288
+- 0.9789622622836874
+- 0.9095094590070659
+- 0.770908263454642
+- 0.6043819582953426
+- 0.466060938391579
+- 0.37178317657230364
+- 0.3033837502563015
+- 0.2529952338302229
+- 0.233550526891224
+occupancy_weekend:
+- 0.703813701870651
+- 0.6672471296379949
+- 0.6164655824900975
+- 0.5706101328139997
+- 0.5583503105156542
+- 0.5667316962182034
+- 0.5983950143553283
+- 0.6476906308511985
+- 0.7137338973411901
+- 0.7610388946380545
+- 0.815471391910255
+- 0.8453030947759224
+- 0.9045811336396257
+- 0.9390171686804804
+- 0.9821832066805954
+- 0.9999997113185176
+- 0.9990193856626197
+- 0.9839575438801694
+- 0.9388617389046179
+- 0.9019409352830051
+- 0.842629354380407
+- 0.8007625663404366
+- 0.7463538967461396
+- 0.7235595152594352
+peak_hour_weekday: 14
+weekend_occupancy_ratio: 1.5475315349311414
+window_wall_ratio: 0.35
+climate_zone: Cfa
+latitude: 30.3
+hdd_annual: 100574.04999999999
+cdd_annual: 14431.499999999998
+T_comfort_min: 20.0
+T_comfort_max: 24.0
+confidence_score: 0.7875000000000001
+data_duration_days: 365.0
+milp_ready: true
+estimation_flags:
+  rc_params_validated: true
+  hvac_capacity_typical: false
+  occupancy_pattern_normal: true
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+g_sol: 328.1145044601449
+g_sol_per_m2: 0.11617369997927086
+calibration:
+  hvac_calibration_version: v3
+  hvac_calibration_enabled: true
+  hvac_calibration_primary_use: Education
+  occupancy_gain_w_per_person: 100.0
+  equipment_gain_w_per_m2: 5.0
+  lighting_gain_w_per_m2: 10.0
+  safety_factor: 1.1
+  Q_internal_peak_kW: 70.60860257499999
+  original_hvac_kW: 100.0
+  max_hvac_w_per_m2: 350.0
+  extreme_strategy: allow
+  worst_condition: hot_summer
+  worst_required_kW: 372.6173125715103
+  condition_details:
+    hot_summer:
+      T_outdoor_peak: 35.0
+      solar_peak_wm2: 800.0
+      Q_envelope_kW: 5.6428052855298425
+      Q_solar_kW: 262.4916035681159
+      Q_internal_kW: 70.60860257499999
+      Q_net_kW: 338.7430114286457
+      Q_hvac_needed_kW: 338.7430114286457
+      Q_required_kW: 372.6173125715103
+      headroom_ratio: 3.387430114286457
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.909090909090909
+    cold_winter:
+      T_outdoor_peak: -2.0
+      solar_peak_wm2: 300.0
+      Q_envelope_kW: -10.41748668097817
+      Q_solar_kW: 98.43435133804346
+      Q_internal_kW: 70.60860257499999
+      Q_net_kW: 158.62546723206526
+      Q_hvac_needed_kW: 158.62546723206526
+      Q_required_kW: 174.4880139552718
+      headroom_ratio: 1.5862546723206528
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.42570611155278215
+    mild_shoulder:
+      T_outdoor_peak: 22.0
+      solar_peak_wm2: 500.0
+      Q_envelope_kW: 0.0
+      Q_solar_kW: 164.05725223007244
+      Q_internal_kW: 70.60860257499999
+      Q_net_kW: 234.66585480507243
+      Q_hvac_needed_kW: 234.66585480507243
+      Q_required_kW: 258.13244028557966
+      headroom_ratio: 2.346658548050724
+      mode: cooling
+      saturated: true
+      headroom_ratio_final: 0.6297771114970319
+  headroom_hot_summer: 3.387430114286457
+  headroom_cold_winter: 1.5862546723206528
+  headroom_mild_shoulder: 2.346658548050724
+  hvac_capacity_calibrated: true
+  hvac_capacity_extreme: false
+  calibrated_hvac_kW: 372.6173125715103
+  calibrated_hvac_wm2: 131.93056475509434
+  headroom_final_hot_summer: 0.909090909090909
+  headroom_final_cold_winter: 0.42570611155278215
+  headroom_final_mild_shoulder: 0.6297771114970319

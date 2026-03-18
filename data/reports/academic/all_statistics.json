@@ -1,0 +1,711 @@
+{
+  "generated_at": "2026-02-17T16:10:35.634286",
+  "script": "generate_academic_report_data.py",
+  "scope": "preprocessing_pipeline",
+  "raw_data_analysis": {
+    "total_buildings_raw": 1449,
+    "total_sites": 16,
+    "missing_data": {
+      "floor_count": {
+        "missing_count": 1094,
+        "missing_pct": 75.5,
+        "available_count": 355,
+        "available_pct": 24.5
+      },
+      "year_built": {
+        "missing_count": 774,
+        "missing_pct": 53.4,
+        "available_count": 675,
+        "available_pct": 46.6
+      },
+      "square_feet": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "available_count": 1449,
+        "available_pct": 100.0
+      },
+      "primary_use": {
+        "missing_count": 0,
+        "missing_pct": 0.0,
+        "available_count": 1449,
+        "available_pct": 100.0
+      }
+    },
+    "primary_use_distribution": {
+      "Education": 549,
+      "Office": 279,
+      "Entertainment/public assembly": 184,
+      "Public services": 156,
+      "Lodging/residential": 147,
+      "Other": 25,
+      "Healthcare": 23,
+      "Parking": 22,
+      "Warehouse/storage": 13,
+      "Manufacturing/industrial": 12,
+      "Retail": 11,
+      "Services": 10,
+      "Technology/science": 6,
+      "Food sales and service": 5,
+      "Utility": 4,
+      "Religious worship": 3
+    },
+    "size_stats_sqft": {
+      "count": 1449.0,
+      "mean": 92111.77639751552,
+      "std": 110769.95099679584,
+      "min": 283.0,
+      "25%": 23012.0,
+      "50%": 57673.0,
+      "75%": 115676.0,
+      "max": 875000.0
+    },
+    "size_stats_m2": {
+      "count": 1449.0,
+      "mean": 8557.460362658385,
+      "std": 10290.860757455332,
+      "min": 26.291549,
+      "25%": 2137.883836,
+      "50%": 5357.994719,
+      "75%": 10746.647428,
+      "max": 81290.125
+    },
+    "year_built_stats": {
+      "count": 675.0,
+      "mean": 1967.957037037037,
+      "std": 31.05402954290701,
+      "min": 1900.0,
+      "25%": 1949.0,
+      "50%": 1970.0,
+      "75%": 1995.0,
+      "max": 2017.0
+    },
+    "decade_distribution": {
+      "1900": 25,
+      "1910": 49,
+      "1920": 29,
+      "1930": 37,
+      "1940": 31,
+      "1950": 54,
+      "1960": 109,
+      "1970": 107,
+      "1980": 42,
+      "1990": 45,
+      "2000": 92,
+      "2010": 55
+    },
+    "floor_count_stats": {
+      "count": 355.0,
+      "mean": 3.740845070422535,
+      "std": 3.333682642634831,
+      "min": 1.0,
+      "25%": 1.0,
+      "50%": 3.0,
+      "75%": 5.0,
+      "max": 26.0
+    },
+    "floor_count_distribution": {
+      "1.0": 109,
+      "2.0": 67,
+      "3.0": 33,
+      "4.0": 37,
+      "5.0": 25,
+      "6.0": 25,
+      "7.0": 14,
+      "8.0": 19,
+      "9.0": 8,
+      "10.0": 4,
+      "11.0": 5,
+      "12.0": 2,
+      "13.0": 2,
+      "14.0": 1,
+      "16.0": 1
+    },
+    "site_distribution": {
+      "0": 105,
+      "1": 51,
+      "2": 135,
+      "3": 274,
+      "4": 91,
+      "5": 89,
+      "6": 44,
+      "7": 15,
+      "8": 70,
+      "9": 124,
+      "10": 30,
+      "11": 5,
+      "12": 36,
+      "13": 154,
+      "14": 102,
+      "15": 124
+    },
+    "weather_records": 417016,
+    "weather_sites": 16,
+    "weather_start": "2016-01-01T00:00:00",
+    "weather_end": "2018-12-31T23:00:00",
+    "weather_span_days": 1095,
+    "weather_coverage": {
+      "air_temperature": {
+        "coverage_pct": 100.0,
+        "missing_pct": 0.0
+      },
+      "dew_temperature": {
+        "coverage_pct": 99.9,
+        "missing_pct": 0.1
+      },
+      "cloud_coverage": {
+        "coverage_pct": 49.7,
+        "missing_pct": 50.3
+      },
+      "wind_speed": {
+        "coverage_pct": 99.8,
+        "missing_pct": 0.2
+      },
+      "sea_level_pressure": {
+        "coverage_pct": 92.4,
+        "missing_pct": 7.6
+      }
+    },
+    "per_site_weather_quality": [
+      {
+        "site_id": 0,
+        "n_records": 26304,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -2.8,
+        "air_temp_max_C": 36.1,
+        "air_temp_mean_C": 22.7
+      },
+      {
+        "site_id": 1,
+        "n_records": 26050,
+        "air_temp_coverage_pct": 99.9,
+        "air_temp_min_C": -5.0,
+        "air_temp_max_C": 34.4,
+        "air_temp_mean_C": 12.0
+      },
+      {
+        "site_id": 2,
+        "n_records": 26303,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": 2.2,
+        "air_temp_max_C": 48.3,
+        "air_temp_mean_C": 25.0
+      },
+      {
+        "site_id": 3,
+        "n_records": 26297,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -12.8,
+        "air_temp_max_C": 37.8,
+        "air_temp_mean_C": 15.5
+      },
+      {
+        "site_id": 4,
+        "n_records": 26299,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": 0.0,
+        "air_temp_max_C": 38.3,
+        "air_temp_mean_C": 14.7
+      },
+      {
+        "site_id": 5,
+        "n_records": 25996,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -6.0,
+        "air_temp_max_C": 30.0,
+        "air_temp_mean_C": 11.1
+      },
+      {
+        "site_id": 6,
+        "n_records": 26286,
+        "air_temp_coverage_pct": 99.9,
+        "air_temp_min_C": -16.1,
+        "air_temp_max_C": 37.2,
+        "air_temp_mean_C": 15.2
+      },
+      {
+        "site_id": 7,
+        "n_records": 25187,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -28.8,
+        "air_temp_max_C": 34.7,
+        "air_temp_mean_C": 7.6
+      },
+      {
+        "site_id": 8,
+        "n_records": 26304,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -2.8,
+        "air_temp_max_C": 36.1,
+        "air_temp_mean_C": 22.7
+      },
+      {
+        "site_id": 9,
+        "n_records": 26261,
+        "air_temp_coverage_pct": 99.8,
+        "air_temp_min_C": -7.8,
+        "air_temp_max_C": 42.8,
+        "air_temp_mean_C": 21.3
+      },
+      {
+        "site_id": 10,
+        "n_records": 26258,
+        "air_temp_coverage_pct": 99.9,
+        "air_temp_min_C": -19.4,
+        "air_temp_max_C": 38.3,
+        "air_temp_mean_C": 11.7
+      },
+      {
+        "site_id": 11,
+        "n_records": 25187,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -28.8,
+        "air_temp_max_C": 34.7,
+        "air_temp_mean_C": 7.6
+      },
+      {
+        "site_id": 12,
+        "n_records": 26034,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -4.8,
+        "air_temp_max_C": 26.3,
+        "air_temp_mean_C": 10.0
+      },
+      {
+        "site_id": 13,
+        "n_records": 26302,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -28.9,
+        "air_temp_max_C": 37.8,
+        "air_temp_mean_C": 9.1
+      },
+      {
+        "site_id": 14,
+        "n_records": 26293,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -17.2,
+        "air_temp_max_C": 35.6,
+        "air_temp_mean_C": 13.1
+      },
+      {
+        "site_id": 15,
+        "n_records": 25655,
+        "air_temp_coverage_pct": 100.0,
+        "air_temp_min_C": -23.9,
+        "air_temp_max_C": 34.4,
+        "air_temp_mean_C": 9.1
+      }
+    ],
+    "temperature_stats": {
+      "count": 416857.0,
+      "mean": 14.324203503839446,
+      "std": 10.703390039810566,
+      "min": -28.9,
+      "25%": 7.2,
+      "50%": 15.0,
+      "75%": 22.2,
+      "max": 48.3
+    },
+    "meter_records_total": 20216100,
+    "meter_buildings": 1449,
+    "meter_type_distribution": {
+      "Electricity": 12060910,
+      "Chilled Water": 4182440,
+      "Steam": 2708713,
+      "Hot Water": 1264037
+    },
+    "electricity_records": 12060910,
+    "electricity_buildings": 1413,
+    "electricity_start": "2016-01-01T00:00:00",
+    "electricity_end": "2016-12-31T23:00:00"
+  },
+  "processed_data_analysis": {
+    "total_buildings_processed": 1364,
+    "sites_processed": 16,
+    "retention_rate": 94.1,
+    "construction_distribution": {
+      "medium": 669,
+      "heavy": 631,
+      "light": 64
+    },
+    "primary_use_processed": {
+      "Education": 519,
+      "Office": 265,
+      "Entertainment/public assembly": 160,
+      "Public services": 153,
+      "Lodging/residential": 144,
+      "Other": 24,
+      "Parking": 21,
+      "Healthcare": 21,
+      "Warehouse/storage": 11,
+      "Retail": 10,
+      "Manufacturing/industrial": 10,
+      "Services": 9,
+      "Food sales and service": 5,
+      "Technology/science": 5,
+      "Utility": 4,
+      "Religious worship": 3
+    },
+    "rc_parameters": {
+      "tau_air_hours": {
+        "count": 1364.0,
+        "mean": 6.045986255675174,
+        "std": 2.334967852507049,
+        "min": 1.0379688406424628,
+        "25%": 4.203551740166092,
+        "50%": 5.456663852262734,
+        "75%": 8.268594155897045,
+        "max": 11.892354815468185
+      },
+      "tau_mass_hours": {
+        "count": 1364.0,
+        "mean": 51.25184059421362,
+        "std": 30.443276445521406,
+        "min": 3.934494539274912,
+        "25%": 25.032806869963963,
+        "50%": 32.75345633253849,
+        "75%": 82.48806515097888,
+        "max": 118.92354815468184
+      },
+      "C_a": {
+        "count": 1364.0,
+        "mean": 36760052.21217261,
+        "std": 44086280.46771405,
+        "min": 432142.20642599993,
+        "25%": 9324291.60512325,
+        "50%": 22914713.0321235,
+        "75%": 45848445.02705249,
+        "max": 343125617.62499994
+      },
+      "C_m": {
+        "count": 1364.0,
+        "mean": 289190469.0279766,
+        "std": 385854663.1748125,
+        "min": 1308074.24,
+        "25%": 59931725.300000004,
+        "50%": 154359263.52999997,
+        "75%": 363739864.29499996,
+        "max": 3807058101.55
+      },
+      "R_oa": {
+        "count": 1364.0,
+        "mean": 0.0018197049976983422,
+        "std": 0.002485322841556207,
+        "min": 0.0001,
+        "25%": 0.000482360428616675,
+        "50%": 0.0009074897039566,
+        "75%": 0.001994753003188325,
+        "max": 0.02
+      },
+      "R_ma": {
+        "count": 1364.0,
+        "mean": 0.0018895556578582126,
+        "std": 0.0025916822606937297,
+        "min": 0.0001038994934642,
+        "25%": 0.000534087370111625,
+        "50%": 0.0009626604101827,
+        "75%": 0.002017918808469975,
+        "max": 0.0235377342197007
+      }
+    },
+    "tau_ratio_stats": {
+      "count": 1364.0,
+      "mean": 7.746771657700882,
+      "std": 2.140783929385726,
+      "min": 3.7905709547500575,
+      "25%": 6.0,
+      "50%": 6.000000000000001,
+      "75%": 10.0,
+      "max": 10.000000000000004
+    },
+    "rc_by_construction_class": {
+      "light": {
+        "count": 64,
+        "tau_air_mean": 2.4,
+        "tau_air_std": 1.28,
+        "tau_mass_mean": 9.1,
+        "tau_mass_std": 4.85,
+        "tau_ratio_mean": 3.79
+      },
+      "medium": {
+        "count": 669,
+        "tau_air_mean": 4.34,
+        "tau_air_std": 0.93,
+        "tau_mass_mean": 26.02,
+        "tau_mass_std": 5.6,
+        "tau_ratio_mean": 6.0
+      },
+      "heavy": {
+        "count": 631,
+        "tau_air_mean": 8.23,
+        "tau_air_std": 1.22,
+        "tau_mass_mean": 82.28,
+        "tau_mass_std": 12.21,
+        "tau_ratio_mean": 10.0
+      }
+    },
+    "C_air_per_m2_stats": {
+      "count": 1364.0,
+      "mean": 4221.0,
+      "std": 4.495462324379577e-13,
+      "min": 4220.999999999998,
+      "25%": 4221.0,
+      "50%": 4221.0,
+      "75%": 4221.0,
+      "max": 4221.000000000001
+    },
+    "C_mass_per_m2_stats": {
+      "count": 1364.0,
+      "mean": 33315.24926686217,
+      "std": 15684.070052852381,
+      "min": 7999.999999999999,
+      "25%": 20000.0,
+      "50%": 20000.000000000004,
+      "75%": 50000.0,
+      "max": 50000.00000000001
+    },
+    "C_mass_by_class": {
+      "mean": {
+        "heavy": 50000.0,
+        "light": 8000.0,
+        "medium": 20000.0
+      },
+      "std": {
+        "heavy": 0.0,
+        "light": 0.0,
+        "medium": 0.0
+      },
+      "min": {
+        "heavy": 50000.0,
+        "light": 8000.0,
+        "medium": 20000.0
+      },
+      "max": {
+        "heavy": 50000.0,
+        "light": 8000.0,
+        "medium": 20000.0
+      }
+    },
+    "u_value_stats": {
+      "count": 1364.0,
+      "mean": 1.3708357771260997,
+      "std": 0.5002228756485781,
+      "min": 0.4,
+      "25%": 0.96,
+      "50%": 1.2,
+      "75%": 2.0,
+      "max": 2.4
+    },
+    "u_value_by_class": {
+      "mean": {
+        "heavy": 1.542,
+        "light": 1.031,
+        "medium": 1.242
+      },
+      "std": {
+        "heavy": 0.508,
+        "light": 0.346,
+        "medium": 0.447
+      },
+      "min": {
+        "heavy": 0.5,
+        "light": 0.5,
+        "medium": 0.4
+      },
+      "max": {
+        "heavy": 2.4,
+        "light": 2.0,
+        "medium": 2.4
+      }
+    },
+    "g_sol_stats": {
+      "count": 1364.0,
+      "mean": 497.6954118700384,
+      "std": 486.0168222924692,
+      "min": 16.739071129045485,
+      "25%": 151.71766829277425,
+      "50%": 376.16416750943233,
+      "75%": 673.7718117186857,
+      "max": 3865.6520948064303
+    },
+    "g_sol_per_m2_stats": {
+      "count": 1364.0,
+      "mean": 0.07445744782292563,
+      "std": 0.03244292786012821,
+      "min": 0.0090866476744865,
+      "25%": 0.055435612756120974,
+      "50%": 0.06834491263349705,
+      "75%": 0.08393402403237747,
+      "max": 0.2763140223025485
+    },
+    "wwr_stats": {
+      "count": 1364.0,
+      "mean": 0.3263196480938416,
+      "std": 0.05178490301300915,
+      "min": 0.1,
+      "25%": 0.3,
+      "50%": 0.3,
+      "75%": 0.35,
+      "max": 0.45
+    },
+    "hvac_capacity_stats": {
+      "count": 1364.0,
+      "mean": 80.48717054264992,
+      "std": 25.302415111873575,
+      "min": 33.497187465161154,
+      "25%": 64.35920248744694,
+      "50%": 73.64439711088241,
+      "75%": 85.9812981808101,
+      "max": 210.0
+    },
+    "hvac_by_primary_use": {
+      "mean": {
+        "Education": 71.6,
+        "Office": 91.1,
+        "Entertainment/public assembly": 86.9,
+        "Public services": 84.8,
+        "Lodging/residential": 75.7,
+        "Other": 106.3,
+        "Healthcare": 87.5,
+        "Parking": 71.8,
+        "Warehouse/storage": 43.4,
+        "Manufacturing/industrial": 97.1,
+        "Retail": 94.7,
+        "Services": 64.7,
+        "Food sales and service": 125.5,
+        "Technology/science": 73.2,
+        "Utility": 97.3,
+        "Religious worship": 145.0
+      },
+      "std": {
+        "Education": 16.2,
+        "Office": 20.7,
+        "Entertainment/public assembly": 37.3,
+        "Public services": 24.9,
+        "Lodging/residential": 8.8,
+        "Other": 40.3,
+        "Healthcare": 39.1,
+        "Parking": 24.8,
+        "Warehouse/storage": 9.6,
+        "Manufacturing/industrial": 41.9,
+        "Retail": 51.0,
+        "Services": 5.0,
+        "Food sales and service": 77.2,
+        "Technology/science": 9.9,
+        "Utility": 37.4,
+        "Religious worship": 0.0
+      },
+      "count": {
+        "Education": 519,
+        "Office": 265,
+        "Entertainment/public assembly": 160,
+        "Public services": 153,
+        "Lodging/residential": 144,
+        "Other": 24,
+        "Healthcare": 21,
+        "Parking": 21,
+        "Warehouse/storage": 11,
+        "Manufacturing/industrial": 10,
+        "Retail": 10,
+        "Services": 9,
+        "Food sales and service": 5,
+        "Technology/science": 5,
+        "Utility": 4,
+        "Religious worship": 3
+      }
+    },
+    "hvac_estimation_methods": {
+      "peak_load": 1139,
+      "weather_correlation": 225
+    },
+    "size_stats_processed": {
+      "count": 1364.0,
+      "mean": 8708.849138159823,
+      "std": 10444.510890242605,
+      "min": 102.379106,
+      "25%": 2209.02430825,
+      "50%": 5428.740353499999,
+      "75%": 10861.9865025,
+      "max": 81290.125
+    },
+    "size_category_distribution": {
+      "<1,000": 160,
+      "1,000-5,000": 486,
+      "5,000-10,000": 336,
+      "10,000-50,000": 365,
+      ">50,000": 17
+    },
+    "climate_zone_distribution": {
+      "Dfa": 456,
+      "Cfa": 437,
+      "Dfb": 231,
+      "Cfb": 153,
+      "BSh": 51,
+      "BSk": 36
+    },
+    "confidence_score_stats": {
+      "count": 1364.0,
+      "mean": 0.7963783758797819,
+      "std": 0.061721737088686376,
+      "min": 0.5562328767123288,
+      "25%": 0.7250000000000001,
+      "50%": 0.7875000000000001,
+      "75%": 0.837976128357296,
+      "max": 1.0
+    },
+    "confidence_categories": {
+      "high (>=0.7)": 1357,
+      "medium (0.5-0.7)": 7,
+      "low (<0.5)": 0
+    },
+    "data_duration_stats": {
+      "count": 1364.0,
+      "mean": 355.9266862170088,
+      "std": 34.953891320296826,
+      "min": 57.0,
+      "25%": 365.0,
+      "50%": 365.0,
+      "75%": 365.0,
+      "max": 365.0
+    },
+    "milp_ready_count": 1364,
+    "milp_ready_pct": 100.0,
+    "validation": {
+      "tau_air_in_range": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "tau_mass_in_range": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "tau_ordering": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "C_air_per_m2_valid": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "C_mass_per_m2_valid": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "hvac_capacity_valid": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "u_value_valid": {
+        "pass": 1364,
+        "total": 1364,
+        "rate_pct": 100.0
+      },
+      "overall_pass_rate_pct": 100.0
+    }
+  }
+}

@@ -1,0 +1,9 @@
+,peak_reduction_kW,peak_reduction_kW,peak_reduction_kW,peak_reduction_kW,peak_reduction_W_per_m2,peak_reduction_W_per_m2,peak_reduction_W_per_m2,peak_reduction_W_per_m2,mean_reduction_kW,mean_reduction_kW,mean_reduction_kW,mean_reduction_kW,flexibility_duration_h,flexibility_duration_h,flexibility_duration_h,flexibility_duration_h,rebound_ratio,rebound_ratio,rebound_ratio,rebound_ratio,flexibility_index,flexibility_index,flexibility_index,flexibility_index
+,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count,mean,median,std,count
+climate_zone,,,,,,,,,,,,,,,,,,,,,,,,
+BSh,199.561,187.608,139.543,140,27.158,32.884,11.164,140,23.625,22.456,17.718,140,0.425,0.5,0.214,140,0.365,0.443,0.217,140,30.657,37.963,14.79,140
+BSk,273.529,213.797,258.316,108,28.555,33.017,9.597,108,33.291,26.389,32.936,108,0.488,0.5,0.203,108,0.406,0.444,0.209,108,34.57,38.175,14.351,108
+Cfa,285.74,191.118,427.989,1272,24.022,32.835,12.753,1272,35.825,22.532,52.734,1272,0.457,0.5,0.427,1272,0.311,0.439,0.245,1272,32.019,35.934,28.476,1272
+Cfb,337.548,222.413,415.235,455,26.802,32.852,11.336,455,42.854,26.737,60.136,455,0.457,0.5,0.227,455,0.356,0.443,0.224,455,33.583,38.108,16.856,455
+Dfa,236.981,40.328,474.285,1312,20.373,8.724,13.685,1312,29.322,3.872,59.36,1312,0.373,0.25,0.302,1312,0.238,0.187,0.248,1312,26.992,21.376,20.23,1312
+Dfb,356.211,259.703,398.099,690,26.97,32.861,11.53,690,44.65,30.918,55.004,690,0.47,0.5,0.314,690,0.36,0.444,0.222,690,34.077,38.146,21.861,690

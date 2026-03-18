@@ -1,0 +1,118 @@
+
+% Table 1: Dataset Overview
+\begin{table}[htbp]
+\centering
+\caption{ASHRAE Great Energy Predictor III Dataset Overview}
+\label{tab:dataset_overview}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Raw Data} & \textbf{After Preprocessing} \\
+\midrule
+Total Buildings & 1449 & 1364 \\
+Retention Rate & -- & 94.1\% \\
+Sites & 16 & 16 \\
+Weather Data Span & 1095 days & -- \\
+Electricity Records & 12,060,910 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Table 2: Missing Data Analysis
+\begin{table}[htbp]
+\centering
+\caption{Missing Data in Raw ASHRAE Building Metadata}
+\label{tab:missing_data}
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Field} & \textbf{Available} & \textbf{Available (\%)} & \textbf{Missing} & \textbf{Missing (\%)} \\
+\midrule
+floor\_count & 355 & 24.5\% & 1094 & 75.5\% \\
+year\_built & 675 & 46.6\% & 774 & 53.4\% \\
+square\_feet & 1449 & 100.0\% & 0 & 0.0\% \\
+primary\_use & 1449 & 100.0\% & 0 & 0.0\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Table 3: RC Parameters by Construction Class
+\begin{table}[htbp]
+\centering
+\caption{Thermal Parameters by Construction Class}
+\label{tab:rc_parameters}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Construction} & \textbf{Count} & \textbf{$\tau_{air}$ (h)} & \textbf{$\tau_{mass}$ (h)} & \textbf{$\tau_{mass}/\tau_{air}$} \\
+\textbf{Class} & & Mean $\pm$ Std & Mean $\pm$ Std & Mean \\
+\midrule
+Light & 64 & $2.4 \pm 1.3$ & $9.1 \pm 4.8$ & 3.8 \\
+Medium & 669 & $4.3 \pm 0.9$ & $26.0 \pm 5.6$ & 6.0 \\
+Heavy & 631 & $8.2 \pm 1.2$ & $82.3 \pm 12.2$ & 10.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Table 4: Building Type Distribution
+\begin{table}[htbp]
+\centering
+\caption{Distribution of Building Types in Processed Dataset}
+\label{tab:building_types}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Primary Use} & \textbf{Count} & \textbf{Percentage (\%)} \\
+\midrule
+Education & 519 & 38.0 \\
+Office & 265 & 19.4 \\
+Entertainment/public assembly & 160 & 11.7 \\
+Public services & 153 & 11.2 \\
+Lodging/residential & 144 & 10.6 \\
+Other & 24 & 1.8 \\
+Parking & 21 & 1.5 \\
+Healthcare & 21 & 1.5 \\
+Warehouse/storage & 11 & 0.8 \\
+Retail & 10 & 0.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Table 5: Building Parameter Validation Results
+\begin{table}[htbp]
+\centering
+\caption{Building Parameter Validation Results}
+\label{tab:validation_results}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Validation Check} & \textbf{Pass Rate (\%)} & \textbf{Status} \\
+\midrule
+$\tau_{air}$ in valid range & 100.0 & \checkmark \\
+$\tau_{mass}$ in valid range & 100.0 & \checkmark \\
+$\tau_{mass} > \tau_{air}$ & 100.0 & \checkmark \\
+$C_{air}$ per m$^2$ valid & 100.0 & \checkmark \\
+$C_{mass}$ per m$^2$ valid & 100.0 & \checkmark \\
+HVAC capacity valid & 100.0 & \checkmark \\
+U-value valid & 100.0 & \checkmark \\
+\midrule
+\textbf{Overall Pass Rate} & \textbf{100.0} & \checkmark \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+% Table 6: Envelope Characteristics by Construction Class
+\begin{table}[htbp]
+\centering
+\caption{Envelope Thermal Properties by Construction Class}
+\label{tab:envelope}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Construction Class} & \textbf{U-value Mean (W/m$^2$K)} & \textbf{U-value Std} & \textbf{Count} \\
+\midrule
+Light & 1.03 & 0.35 & -- \\
+Medium & 1.24 & 0.45 & -- \\
+Heavy & 1.54 & 0.51 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
